@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBOVIRUS — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="laminate">
+      <div class="laminate-hole"></div>
+      <p class="laminate-eyebrow">ALL ACCESS</p>
+      <a class="laminate-logo" href="#dashboard">ARBOVIRUS<span>®</span></a>
+      <p class="laminate-role">ADMIN CONSOLE</p>
+      <p class="laminate-serial">NO. AV—2026—ADM</p>
+    </div>
+
+    <nav class="side-nav" id="sideNav">
+      <p class="nav-group-label">Overview</p>
+      <a href="#dashboard" data-section="dashboard" class="nav-link active">Dashboard</a>
+
+      <p class="nav-group-label">Operations</p>
+      <a href="#shows" data-section="shows" class="nav-link">Shows <span class="nav-count" id="countShows"></span></a>
+      <a href="#bookings" data-section="bookings" class="nav-link">Bookings <span class="nav-count" id="countBookings"></span></a>
+
+      <p class="nav-group-label">Catalogue</p>
+      <a href="#music" data-section="music" class="nav-link">Music</a>
+      <a href="#merch" data-section="merch" class="nav-link">Merch</a>
+      <a href="#media" data-section="media" class="nav-link">Media</a>
+
+      <p class="nav-group-label">Audience</p>
+      <a href="#newsletter" data-section="newsletter" class="nav-link">Newsletter <span class="nav-count" id="countSubs"></span></a>
+
+      <p class="nav-group-label">Site</p>
+      <a href="#content" data-section="content" class="nav-link">Site Content</a>
+    </nav>
+
+    <a class="view-live" href="/index.html" target="_blank" rel="noopener">View live site ↗</a>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <p class="topbar-eyebrow" id="topbarEyebrow">OVERVIEW</p>
+        <h1 id="topbarTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <input type="search" id="globalSearch" placeholder="Search this list…" class="search-input">
+        <button class="btn btn-outline" id="addBtn" style="display:none">+ Add</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section class="panel active" id="section-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <p class="stat-label">Upcoming shows</p>
+            <p class="stat-value" id="statShows">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Standby bookings</p>
+            <p class="stat-value" id="statBookings">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Newsletter subscribers</p>
+            <p class="stat-value" id="statSubs">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Merch items live</p>
+            <p class="stat-value" id="statProducts">0</p>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <p class="card-heading">Next show</p>
+            <div id="dashNextShow" class="next-show-block"></div>
+          </div>
+          <div class="card">
+            <p class="card-heading">Recent booking requests</p>
+            <div id="dashRecentBookings" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWS -->
+      <section class="panel" id="section-shows">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>City</th><th>Venue</th><th>Time</th><th>Status</th><th></th></tr></thead>
+            <tbody id="showsBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="showsEmpty" hidden>No shows scheduled. Add one to get it on the calendar.</p>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section class="panel" id="section-bookings">
+        <div class="bookings-list" id="bookingsList"></div>
+        <p class="empty-state" id="bookingsEmpty" hidden>No booking requests yet. They'll land here when the booking form is submitted.</p>
+      </section>
+
+      <!-- MUSIC -->
+      <section class="panel" id="section-music">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Title</th><th>Year</th><th>Type</th><th></th></tr></thead>
+            <tbody id="musicBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MERCH -->
+      <section class="panel" id="section-merch">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Price (৳)</th><th>Stock</th><th></th></tr></thead>
+            <tbody id="merchBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MEDIA -->
+      <section class="panel" id="section-media">
+        <div class="media-manage-grid" id="mediaGrid"></div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="panel" id="section-newsletter">
+        <div class="table-toolbar">
+          <button class="btn btn-outline" id="exportCsvBtn">Export CSV ↓</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Email</th><th>Subscribed</th><th></th></tr></thead>
+            <tbody id="subsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SITE CONTENT -->
+      <section class="panel" id="section-content">
+        <form id="contentForm" class="content-form">
+          <div class="content-block">
+            <p class="card-heading">Hero</p>
+            <label>Eyebrow<input type="text" id="cf-eyebrow"></label>
+            <label>Headline<textarea id="cf-headline" rows="2"></textarea></label>
+            <label>Supporting copy<textarea id="cf-herocopy" rows="3"></textarea></label>
+          </div>
+          <div class="content-block">
+            <p class="card-heading">About</p>
+            <label>About copy<textarea id="cf-about" rows="4"></textarea></label>
+          </div>
+          <div class="content-block">
+            <p class="card-heading">Timeline</p>
+            <div id="timelineRows" class="timeline-rows"></div>
+            <button type="button" class="btn btn-ghost" id="addTimelineRow">+ Add milestone</button>
+          </div>
+          <button type="submit" class="btn">Save changes</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add item</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <form id="modalForm"></form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
